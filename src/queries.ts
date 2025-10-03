@@ -15,7 +15,7 @@ export const useGetUser = (userName: string) => {
   return useQuery({
     queryKey: ["user", userName],
     queryFn: async () => {
-      const users = JSON.parse(localStorage.getItem("user") || "[]") as
+      const users = JSON.parse(localStorage.getItem("users") || "[]") as
         | User[]
         | null;
 
@@ -33,7 +33,7 @@ export const useGetUser = (userName: string) => {
       const user = await response.json();
 
       localStorage.setItem(
-        "user",
+        "users",
         JSON.stringify([
           ...(users || []),
           {
@@ -48,7 +48,7 @@ export const useGetUser = (userName: string) => {
           },
         ])
       );
-      return response.json();
+      return user;
     },
     enabled: !!userName,
     retry: false,
