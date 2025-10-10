@@ -1,17 +1,90 @@
-# React + TypeScript + Vite
+# GitHub User Search
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React application that allows you to search for GitHub users and view their profile information. Built with React 19, TypeScript, Vite, and TanStack Query.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔍 Real-time GitHub user search with debouncing (1 second delay)
+- 💾 Local storage caching for previously searched users
+- 🎨 Beautiful UI built with shadcn/ui components and Tailwind CSS
+- ⚡ Fast and responsive with React Query for data fetching
+- 🧪 Comprehensive test coverage with Vitest and React Testing Library
+- 🔄 MSW (Mock Service Worker) for API mocking in tests
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **React 19** with React Compiler enabled
+- **TypeScript** for type safety
+- **Vite** for fast development and building
+- **TanStack Query** for data fetching and caching
+- **shadcn/ui** for UI components
+- **Tailwind CSS** for styling
+- **Vitest** for unit testing
+- **React Testing Library** for component testing
+- **MSW** for API mocking
 
-Note: This will impact Vite dev & build performances.
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- pnpm (this project uses pnpm as the package manager)
+
+### Installation
+
+```bash
+# Install dependencies
+pnpm install
+```
+
+### Development
+
+```bash
+# Start the development server
+pnpm dev
+```
+
+### Build
+
+```bash
+# Build for production
+pnpm build
+```
+
+### Testing
+
+```bash
+# Run tests
+pnpm test
+```
+
+### Preview
+
+```bash
+# Preview production build
+pnpm preview
+```
+
+## How It Works
+
+1. **Search**: Enter a GitHub username in the search input
+2. **Debouncing**: The search is debounced by 1 second to avoid excessive API calls
+3. **Caching**: Previously searched users are cached in localStorage for instant retrieval
+4. **Display**: User information including avatar, bio, followers, repositories, and gists is displayed
+
+## Project Structure
+
+```
+src/
+├── components/
+│   └── ui/          # shadcn/ui components (Button, Card, Input, Skeleton)
+├── lib/
+│   └── utils.ts     # Utility functions
+├── github-user.tsx  # Main GitHub user search component
+├── queries.ts       # TanStack Query hooks and API logic
+├── test-utils.tsx   # Testing utilities and setup
+└── github-user.test.tsx  # Component tests
+```
 
 ## Expanding the ESLint configuration
 
@@ -19,9 +92,9 @@ If you are developing a production application, we recommend updating the config
 
 ```js
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
 
@@ -36,40 +109,40 @@ export default defineConfig([
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
+]);
 ```
 
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     extends: [
       // Other configs...
       // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
+      reactX.configs["recommended-typescript"],
       // Enable lint rules for React DOM
       reactDom.configs.recommended,
     ],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
       // other options...
     },
   },
-])
+]);
 ```
